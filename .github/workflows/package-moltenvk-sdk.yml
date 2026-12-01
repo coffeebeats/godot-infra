@@ -89,7 +89,7 @@ jobs:
           path: ${{ env.path }}
 
       # Publish the cached artifact
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: steps.cache-artifact.outputs.cache-hit == 'true'
         with:
           name: ${{ env.path }}
@@ -128,7 +128,7 @@ jobs:
           xcode-version: ${{ inputs.xcode-version }}
 
       # Publish the artifact
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ${{ env.path }}
           path: ${{ env.path }}
