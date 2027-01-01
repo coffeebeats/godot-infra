@@ -20,7 +20,7 @@ runs:
   steps:
     # NOTE: The consuming repository must declare its tooling in a 'pyproject.toml';
     # there is no fallback.
-    - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7
+    - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e
       with:
         enable-cache: true
 

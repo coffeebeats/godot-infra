@@ -279,7 +279,7 @@ jobs:
       # every matrix member of the 'export' job can read without contention.
       # A published template keeps the repository's retention, not one day.
       - name: Upload the export template
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ${{ needs.config.outputs.template-artifact-name }}
           path: ${{ steps.compile.outputs.path-artifact-dir }}
@@ -305,7 +305,7 @@ jobs:
           submodules: true
 
       - name: Download the export template
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: ${{ needs.config.outputs.template-artifact-name }}
           path: ${{ runner.temp }}/build
@@ -386,7 +386,7 @@ jobs:
 
     steps:
       - name: Download export preset artifacts
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           path: ${{ runner.temp }}/exports
 
@@ -458,7 +458,7 @@ jobs:
           echo "Packaged export game artifacts into archive: $ARCHIVE_PATH"
           ls -ls "$ARCHIVE_PATH"
 
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ${{ env.ARTIFACT_NAME }}
           path: ${{ runner.temp }}/${{ env.ARTIFACT_NAME }}.tar.gz
@@ -494,7 +494,7 @@ jobs:
 
     steps:
       - name: Download the exported game
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           path: ${{ runner.temp }}/exports
 
